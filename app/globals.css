@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --background: #ffffff; /* Pure Flat White */
+  --foreground: #1c1917; /* Minimalist dark grey */
+  --card: #f8f9fa; /* Light Parchment */
+  --card-foreground: #1c1917;
+
+  /* Muted / secondary */
+  --muted: #f8f9fa;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+
+  /* Brand accent (Matte Gold & Action Blue) */
+  --primary: #0066cc; /* Action Blue for universal interactive triggers */
+  --primary-foreground: #ffffff;
+  --accent: #D4AF37; /* Absolute Matte Gold for sacred focal points */
+  --accent-foreground: #1c1917;
+  --ring: #0066cc;
+
+  --radius: 1rem;
+
+  --font-current: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-script-family="arabic"] {
+  --font-current: var(--font-cairo), var(--font-noto-arabic), sans-serif;
+}
+
+html[data-script-family="coptic"] {
+  --font-current: "Coptic", "Antinoou", "Noto Sans Coptic", "Segoe UI Coptic", sans-serif;
+}
+
+html[data-script-family="ethiopic"] {
+  --font-current: "Nyala", "Abyssinica SIL", "Noto Sans Ethiopic", sans-serif;
+}
+
+html[data-script-family="greek"] {
+  --font-current: var(--font-noto-greek), sans-serif;
+}
+
+html[data-script-family="hebrew"] {
+  --font-current: "Arial", "David", "Noto Sans Hebrew", sans-serif;
+}
+
+html[data-script-family="devanagari"] {
+  --font-current: "Mangal", "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+}
+
+html[data-script-family="thai"] {
+  --font-current: "Leelawadee UI", var(--font-noto-thai), sans-serif;
+}
+
+html[data-script-family="cjk"] {
+  --font-current: "PingFang SC", "PingFang TC", "Hiragino Kaku Gothic ProN", "Meiryo", "Apple SD Gothic Neo", "Malgun Gothic", "Microsoft YaHei", "Microsoft JhengHei", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.35rem);
+  --radius-sm: calc(var(--radius) - 0.6rem);
+
+  --font-sans: var(--font-current);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Canvas */
+    --background: #001F3F; /* Solid Deep Royal Blue */
+    --foreground: #f8fafc;
+    --card: #001A4D; /* Deepest Royal Blue */
+    --card-foreground: #f8fafc;
+
+    --muted: #001A4D;
+    --muted-foreground: #94a3b8;
+    --border: #1e293b;
+    --input: #1e293b;
+
+    --primary: #0066cc; /* Action Blue */
+    --primary-foreground: #ffffff;
+    --accent: #D4AF37; /* Absolute Matte Gold */
+    --accent-foreground: #001F3F;
+    --ring: #D4AF37;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-current);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.28px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@utility tracking-apple-tight {
+  html[dir="ltr"] & {
+    letter-spacing: -0.374px; /* Micro-tracking for headlines */
+  }
+  html[dir="rtl"] & {
+    letter-spacing: normal;
+  }
+}
+
+@utility tracking-apple-body {
+  html[dir="ltr"] & {
+    letter-spacing: -0.28px; /* Micro-tracking for body */
+  }
+  html[dir="rtl"] & {
+    letter-spacing: normal;
+  }
+}
+
+@utility touch-response {
+  transition: all 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
